@@ -71,7 +71,7 @@ imagenesTrivia.push(await cargarImagen('mascara 1.png'));
       velocidadGiro: random(0.03, 0.07),
       radio: random(30, 60) 
     });
-    actualizarBotones();
+setTimeout(actualizarBotones, 100);
   }
 
   miBotonInicio = createButton('Iniciar'); 
@@ -268,32 +268,36 @@ function verificarRespuesta(respuestaUsuario) {
   } else {
     estadoTrivia = "ERROR";
   }
-  
-function posicionarBoton(boton, x, y, ancho, alto) {
-  if (!boton) return;
-
+function actualizarBotones() {
   let canvas = document.querySelector("canvas");
   if (!canvas) return;
 
   let rect = canvas.getBoundingClientRect();
   let escala = rect.width / 650;
 
-  boton.position(
-    rect.left + window.scrollX + x * escala,
-    rect.top + window.scrollY + y * escala
-  );
+  function ubicar(boton, x, y, ancho, alto, fuente = 14) {
+    if (!boton) return;
 
-  boton.size(ancho * escala, alto * escala);
-  boton.style("font-size", (14 * escala) + "px");
+    boton.position(
+      rect.left + window.scrollX + x * escala,
+      rect.top + window.scrollY + y * escala
+    );
+
+    boton.size(ancho * escala, alto * escala);
+    boton.style("font-size", (fuente * escala) + "px");
+  }
+
+  ubicar(miBotonInicio, 265, 285, 120, 45, 16);
+  ubicar(miBotonComenzar, 500, 375, 120, 45, 16);
+  ubicar(botonVerdadero, 40, 200, 100, 60);
+  ubicar(botonFalso, 510, 210, 100, 40);
+  ubicar(botonReiniciar, 250, 380, 150, 40);
 }
 
-function actualizarBotones() {
-  posicionarBoton(miBotonInicio, 265, 285, 120, 45);
-  posicionarBoton(miBotonComenzar, 500, 375, 120, 45);
-  posicionarBoton(botonVerdadero, 40, 200, 100, 60);
-  posicionarBoton(botonFalso, 510, 210, 100, 40);
-  posicionarBoton(botonReiniciar, 250, 380, 150, 40);
+function windowResized() {
+  actualizarBotones();
 }
+
 
 function windowResized() {
   actualizarBotones();
