@@ -71,6 +71,7 @@ imagenesTrivia.push(await cargarImagen('mascara 1.png'));
       velocidadGiro: random(0.03, 0.07),
       radio: random(30, 60) 
     });
+    actualizarBotones();
   }
 
   miBotonInicio = createButton('Iniciar'); 
