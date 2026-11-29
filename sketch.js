@@ -259,15 +259,21 @@ function dibujarPantallaJuego() {
   }
 }
 
+
 function verificarRespuesta(respuestaUsuario) {
   if (respuestaUsuario === respuestasCorrectas[indiceActual]) {
-    indiceActual++; 
+    indiceActual++;
+
     if (indiceActual >= imagenesTrivia.length) {
       estadoTrivia = "GANASTE";
     }
   } else {
     estadoTrivia = "ERROR";
   }
+}
+
+// POSICIONAMIENTO RESPONSIVE DE BOTONES
+
 function actualizarBotones() {
   let canvas = document.querySelector("canvas");
   if (!canvas) return;
@@ -295,12 +301,5 @@ function actualizarBotones() {
 }
 
 function windowResized() {
-  actualizarBotones();
-}
-
-
-function windowResized() {
-  actualizarBotones();
-}
-
+  setTimeout(actualizarBotones, 100);
 }
