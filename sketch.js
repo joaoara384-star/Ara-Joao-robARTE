@@ -267,4 +267,35 @@ function verificarRespuesta(respuestaUsuario) {
   } else {
     estadoTrivia = "ERROR";
   }
+  
+function posicionarBoton(boton, x, y, ancho, alto) {
+  if (!boton) return;
+
+  let canvas = document.querySelector("canvas");
+  if (!canvas) return;
+
+  let rect = canvas.getBoundingClientRect();
+  let escala = rect.width / 650;
+
+  boton.position(
+    rect.left + window.scrollX + x * escala,
+    rect.top + window.scrollY + y * escala
+  );
+
+  boton.size(ancho * escala, alto * escala);
+  boton.style("font-size", (14 * escala) + "px");
+}
+
+function actualizarBotones() {
+  posicionarBoton(miBotonInicio, 265, 285, 120, 45);
+  posicionarBoton(miBotonComenzar, 500, 375, 120, 45);
+  posicionarBoton(botonVerdadero, 40, 200, 100, 60);
+  posicionarBoton(botonFalso, 510, 210, 100, 40);
+  posicionarBoton(botonReiniciar, 250, 380, 150, 40);
+}
+
+function windowResized() {
+  actualizarBotones();
+}
+
 }
