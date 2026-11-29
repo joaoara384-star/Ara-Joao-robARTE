@@ -284,18 +284,6 @@ function verificarRespuesta(respuestaUsuario) {
 
 // POSICIONAMIENTO RESPONSIVE DE BOTONES
 
-
-function actualizarBotones() {
-  if (!escenario) return;
-
-  let escala = escenario.elt.clientWidth / 650;
-
-  function ubicar(boton, x, y, ancho, alto, fuente = 14) {
-    boton.position(x * escala, y * escala);
-    boton.size(ancho * escala, alto * escala);
-    boton.style("font-size", (fuente * escala) + "px");
-  }
-
   ubicar(miBotonInicio, 265, 285, 120, 45, 16);
   ubicar(miBotonComenzar, 500, 375, 120, 45, 16);
   ubicar(botonVerdadero, 40, 200, 100, 60);
@@ -303,6 +291,4 @@ function actualizarBotones() {
   ubicar(botonReiniciar, 250, 380, 150, 40);
 }
 
-function windowResized() {
-  actualizarBotones();
 }
