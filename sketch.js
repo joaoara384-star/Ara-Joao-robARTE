@@ -40,8 +40,12 @@ async function cargarImagen(nombre) {
 }
 
 async function setup() {
-  createCanvas(650, 450);
+let escenario = createDiv();
+escenario.id('escenario');
+escenario.parent('contenedor');
 
+let lienzo = createCanvas(650, 450);
+lienzo.parent(escenario);
  // PORTADA
 misImagenes.push(await cargarImagen('estatua.jpg'));
 misImagenes.push(await cargarImagen('robo.jpg'));
