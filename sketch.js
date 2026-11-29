@@ -259,7 +259,6 @@ function dibujarPantallaJuego() {
   }
 }
 
-
 function verificarRespuesta(respuestaUsuario) {
   if (respuestaUsuario === respuestasCorrectas[indiceActual]) {
     indiceActual++;
