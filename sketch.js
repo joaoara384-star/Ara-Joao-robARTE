@@ -26,6 +26,7 @@ let miBotonComenzar;
 let botonVerdadero;      
 let botonFalso;          
 let botonReiniciar;  
+let escenario;
 
 async function cargarImagen(nombre) {
   try {
@@ -116,6 +117,12 @@ setTimeout(actualizarBotones, 100);
   botonReiniciar.style('font-size', '14px');
   botonReiniciar.mousePressed(reiniciarJuego);
   botonReiniciar.hide();
+  miBotonInicio.parent(escenario);
+miBotonComenzar.parent(escenario);
+botonVerdadero.parent(escenario);
+botonFalso.parent(escenario);
+botonReiniciar.parent(escenario);
+  actualizarBotones();
 }
 
 function irABienvenida() {
@@ -277,21 +284,14 @@ function verificarRespuesta(respuestaUsuario) {
 
 // POSICIONAMIENTO RESPONSIVE DE BOTONES
 
-function actualizarBotones() {
-  let canvas = document.querySelector("canvas");
-  if (!canvas) return;
 
-  let rect = canvas.getBoundingClientRect();
-  let escala = rect.width / 650;
+function actualizarBotones() {
+  if (!escenario) return;
+
+  let escala = escenario.elt.clientWidth / 650;
 
   function ubicar(boton, x, y, ancho, alto, fuente = 14) {
-    if (!boton) return;
-
-    boton.position(
-      rect.left + window.scrollX + x * escala,
-      rect.top + window.scrollY + y * escala
-    );
-
+    boton.position(x * escala, y * escala);
     boton.size(ancho * escala, alto * escala);
     boton.style("font-size", (fuente * escala) + "px");
   }
@@ -304,5 +304,5 @@ function actualizarBotones() {
 }
 
 function windowResized() {
-  setTimeout(actualizarBotones, 100);
+  actualizarBotones();
 }
