@@ -309,4 +309,4 @@ function ubicar(boton, x, y, ancho, alto, fuente, escala) {
 
 function windowResized() {
   actualizarBotones();
-}}
+}
