@@ -41,7 +41,7 @@ async function cargarImagen(nombre) {
 }
 
 async function setup() {
-let escenario = createDiv();
+escenario = createDiv();
 escenario.id('escenario');
 escenario.parent('contenedor');
 
@@ -76,7 +76,6 @@ imagenesTrivia.push(await cargarImagen('mascara 1.png'));
       velocidadGiro: random(0.03, 0.07),
       radio: random(30, 60) 
     });
-setTimeout(actualizarBotones, 100);
   }
 
   miBotonInicio = createButton('Iniciar'); 
@@ -284,11 +283,30 @@ function verificarRespuesta(respuestaUsuario) {
 
 // POSICIONAMIENTO RESPONSIVE DE BOTONES
 
-  ubicar(miBotonInicio, 265, 285, 120, 45, 16);
-  ubicar(miBotonComenzar, 500, 375, 120, 45, 16);
-  ubicar(botonVerdadero, 40, 200, 100, 60);
-  ubicar(botonFalso, 510, 210, 100, 40);
-  ubicar(botonReiniciar, 250, 380, 150, 40);
+function actualizarBotones() {
+  if (!escenario || !escenario.elt) return;
+
+  requestAnimationFrame(() => {
+    let escala = escenario.elt.clientWidth / 650;
+
+    if (escala <= 0) return;
+
+    ubicar(miBotonInicio, 265, 285, 120, 45, 16, escala);
+    ubicar(miBotonComenzar, 500, 375, 120, 45, 16, escala);
+    ubicar(botonVerdadero, 40, 200, 100, 60, 14, escala);
+    ubicar(botonFalso, 510, 210, 100, 40, 14, escala);
+    ubicar(botonReiniciar, 250, 380, 150, 40, 14, escala);
+  });
 }
 
+function ubicar(boton, x, y, ancho, alto, fuente, escala) {
+  if (!boton) return;
+
+  boton.position(x * escala, y * escala);
+  boton.size(ancho * escala, alto * escala);
+  boton.style('font-size', (fuente * escala) + 'px');
 }
+
+function windowResized() {
+  actualizarBotones();
+}}
